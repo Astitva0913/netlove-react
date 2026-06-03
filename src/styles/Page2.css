@@ -1,0 +1,319 @@
+/* ===== PAGE 2: LOVE MESSAGE & PHOTO CAROUSEL ===== */
+.page2 {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.1), rgba(233, 30, 99, 0.05));
+  display: flex;
+  flex-direction: column;
+}
+
+.page2-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  width: 100%;
+  height: calc(100% - 100px);
+  padding: 0;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 0;
+  box-shadow: none;
+  align-items: stretch;
+  margin: 0;
+}
+
+.page2-container > * {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* ===== LEFT HALF: LOVE DESCRIPTION ===== */
+.love-description-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.05), rgba(255, 192, 203, 0.1));
+  border-radius: 15px;
+  border-left: 5px solid #e91e63;
+  height: 100%;
+  gap: 20px;
+}
+
+.description-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  height: 100%;
+}
+
+.description-content h2 {
+  color: #e91e63;
+  font-size: 2.5rem;
+  text-align: center;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.1);
+}
+
+.message-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.love-message {
+  width: 100%;
+  flex: 1;
+  padding: 25px;
+  border: 3px solid #e91e63;
+  border-radius: 15px;
+  font-size: 18px;
+  font-family: 'Georgia', serif;
+  color: #333;
+  background: rgba(255, 255, 255, 0.95);
+  resize: none;
+  transition: all 0.3s ease;
+  min-height: 300px;
+}
+
+.love-message.editable {
+  cursor: text;
+}
+
+.love-message.editable:focus {
+  background: white;
+  border-color: #ff6b9d;
+  box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+}
+
+.love-message.view-only {
+  background: rgba(255, 255, 255, 0.7);
+  cursor: default;
+  color: #666;
+  border-style: solid;
+}
+
+.love-decorations {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 2rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ===== RIGHT HALF: PHOTO GALLERY ===== */
+.photo-gallery-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.photo-gallery-section h3 {
+  color: #e91e63;
+  font-size: 1.8rem;
+  margin: 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 10px;
+  flex-grow: 1;
+}
+
+.gallery-photo-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.2;
+  border: 3px dashed #e91e63;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff5f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.gallery-photo-slot.editable:hover {
+  border-color: #ff6b9d;
+  background: #ffebee;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(233, 30, 99, 0.15);
+}
+
+.upload-photo-input {
+  display: none;
+}
+
+.full-size-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-photo-slot.editable:hover .full-size-photo {
+  transform: scale(1.05);
+}
+
+.upload-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #e91e63;
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.05), rgba(255, 107, 157, 0.05));
+}
+
+.upload-placeholder span {
+  font-size: 2.2rem;
+}
+
+.upload-placeholder p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0;
+  color: #c44569;
+}
+
+/* View Mode Photo Card */
+.gallery-photo-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.2;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gallery-photo-card:hover {
+  transform: scale(1.04) rotate(1deg);
+  box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15), 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-photo-card .full-size-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No photos container */
+.no-photos-view {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  background: rgba(233, 30, 99, 0.03);
+  border: 2px dashed #f8bbd0;
+  border-radius: 15px;
+  color: #666;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+/* ===== BUTTONS ===== */
+.page2-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 2px solid #e91e63;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page2-buttons .btn {
+  flex: 0 0 auto;
+  min-width: 150px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+  .page2-container {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 20px;
+    padding: 30px;
+  }
+
+  .page2-container > * {
+    flex: 0 0 calc(50% - 10px);
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page2 {
+    height: auto;
+  }
+
+  .page2-container {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 0;
+  }
+
+  .page2-container > * {
+    flex: 1;
+    min-width: 100%;
+    padding: 20px;
+    min-height: 400px;
+  }
+
+  .description-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .love-message {
+    min-height: 200px;
+    font-size: 14px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .page2-buttons {
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 10px;
+  }
+
+  .page2-buttons .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

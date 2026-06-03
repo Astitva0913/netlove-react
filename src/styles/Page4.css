@@ -1,0 +1,300 @@
+/* ===== PAGE 4: PROPOSAL STUDIO & GIF CREATOR ===== */
+.page4 {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.15), rgba(233, 30, 99, 0.08));
+}
+
+.page4-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1600px;
+  width: 95%;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  margin: 30px auto;
+}
+
+.page4-content h2 {
+  color: #e91e63;
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 0 0 35px 0;
+  text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.1);
+}
+
+.page4-grid-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+/* ===== PROPOSE ILLUSTRATION PANEL (FULL-WIDTH / CENTERED) ===== */
+.propose-illustration-panel {
+  background: linear-gradient(135deg, #fff5f7, #ffe0e6);
+  border: 3px solid #e91e63;
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  box-shadow: 0 10px 25px rgba(233, 30, 99, 0.1);
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.illustration-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1.2;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.propose-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.illustration-wrapper:hover .propose-image {
+  transform: scale(1.05);
+}
+
+.propose-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.05), rgba(255, 107, 157, 0.05));
+  color: #e91e63;
+  transition: all 0.3s ease;
+}
+
+.propose-placeholder.editable {
+  cursor: pointer;
+}
+
+.propose-placeholder.editable:hover {
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.08), rgba(255, 107, 157, 0.08));
+}
+
+.propose-placeholder span {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.propose-placeholder p {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.propose-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatUp 4s infinite ease-in-out;
+  opacity: 0;
+}
+
+.heart-1 {
+  left: 15%;
+  bottom: 10%;
+  animation-delay: 0s;
+}
+
+.heart-2 {
+  right: 20%;
+  bottom: 20%;
+  animation-delay: 1s;
+  font-size: 2.5rem;
+}
+
+.heart-3 {
+  left: 50%;
+  bottom: 15%;
+  animation-delay: 2s;
+  font-size: 1.8rem;
+}
+
+.heart-4 {
+  right: 40%;
+  bottom: 5%;
+  animation-delay: 3s;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110%) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-20%) scale(1.2) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+.propose-text-box {
+  text-align: center;
+  padding: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== EDITABLE PROPOSAL TEXTS ===== */
+.editable-proposal-title {
+  font-size: 2.2rem;
+  color: #e91e63;
+  font-weight: bold;
+  margin-bottom: 12px;
+  border: 2px solid transparent;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: default;
+  text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.1);
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+.editable-proposal-title.editable {
+  cursor: text;
+}
+
+.editable-proposal-title.editable:hover {
+  background: rgba(233, 30, 99, 0.05);
+  border-color: #e91e63;
+}
+
+.editable-proposal-title.editable:focus {
+  outline: none;
+  background: rgba(233, 30, 99, 0.1);
+  border-color: #e91e63;
+}
+
+.editable-proposal-desc {
+  font-size: 1.2rem;
+  color: #555;
+  line-height: 1.6;
+  border: 2px solid transparent;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: default;
+  text-align: center;
+  display: inline-block;
+  width: 100%;
+  max-width: 600px;
+}
+
+.editable-proposal-desc.editable {
+  cursor: text;
+}
+
+.editable-proposal-desc.editable:hover {
+  background: rgba(233, 30, 99, 0.05);
+  border-color: #e91e63;
+}
+
+.editable-proposal-desc.editable:focus {
+  outline: none;
+  background: rgba(233, 30, 99, 0.1);
+  border-color: #e91e63;
+}
+
+.edit-hint {
+  font-size: 0.8rem;
+  color: #c44569;
+  opacity: 0.8;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* ===== FOOTER ===== */
+.page4-footer {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.page4-footer .btn {
+  min-width: 150px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+  .propose-illustration-panel {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page4-content {
+    padding: 20px;
+    width: 95%;
+  }
+
+  .page4-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .propose-illustration-panel {
+    padding: 25px 15px;
+  }
+
+  .editable-proposal-title {
+    font-size: 1.6rem;
+    padding: 6px 12px;
+  }
+
+  .editable-proposal-desc {
+    font-size: 1rem;
+    padding: 6px 12px;
+  }
+
+  .page4-footer {
+    flex-direction: column;
+  }
+
+  .page4-footer .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}

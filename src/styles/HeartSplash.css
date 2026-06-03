@@ -1,0 +1,32 @@
+.heart-splash-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(233, 30, 99, 0.1);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.splash-heart {
+  position: absolute;
+  font-size: var(--size);
+  animation: splashFall var(--duration) ease-in forwards;
+  animation-delay: var(--delay);
+  opacity: 1;
+}
+
+@keyframes splashFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-100px) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) scale(1);
+  }
+}
